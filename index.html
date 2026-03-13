@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ficki Motors</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px;
+font-size:24px;
+}
+
+.container{
+padding:30px;
+}
+
+.car{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:8px;
+}
+
+button{
+background:#0077ff;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🚗 Ficki Motors
+</header>
+
+<div class="container">
+
+<h2>Available Cars</h2>
+
+<div id="cars"></div>
+
+</div>
+
+<script>
+
+const API = "https://ficki-api.onrender.com/api/cars"
+
+fetch(API)
+.then(res => res.json())
+.then(data => {
+
+const carsDiv = document.getElementById("cars")
+
+data.forEach(car => {
+
+carsDiv.innerHTML += `
+<div class="car">
+
+<h3>${car.name}</h3>
+<p>Price: ${car.price}</p>
+<p>Status: ${car.status}</p>
+
+<button onclick="lead('${car.name}')">
+Contact Dealer
+</button>
+
+</div>
+`
+
+})
+
+})
+
+function lead(car){
+
+alert("Lead request for " + car)
+
+}
+
+</script>
+
+</body>
+</html>
